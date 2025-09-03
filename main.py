@@ -10,7 +10,7 @@ app = FastAPI(
 )
 
 
-# Define request schema: 
+# Define request schema:
 # It’s how you define the shape of the data your API expects
 
 # Valid Request:
@@ -25,13 +25,12 @@ app = FastAPI(
 #   "target": "hello"
 # }
 
-# class TwoSumRequest(BaseModel):
-#     nums:
-#     target:
+class TwoSumRequest(BaseModel):
+    nums: List[int]
+    target: int
 
 
-
-# Define response schema: 
+# Define response schema:
 # It defines the shape of the data your API will return
 
 # Example when a solution exists:
@@ -41,20 +40,25 @@ app = FastAPI(
 #   "error": null
 # }
 
-# class TwoSumResponse(BaseModel):
-#     result: 
-#     error: 
+class TwoSumResponse(BaseModel):
+    result: Optional[List[int]] = None
+    error: Optional[str] = None
 
 
 # FastAPI route handler / endpoint function
 
-# @app.post("/two_sum", response_model=TwoSumResponse)
-
+@app.post("/two_sum")
 # Whenever someone sends a POST request to the path /two_sum, run the function below
-
-# def two_sum(req: TwoSumRequest):
+def two_sum(req: TwoSumRequest):
+    dicti = {}
+    for i in range(len(req.nums)):
+        rem = req.target-req.nums[i]
+        if rem in dicti:
+            return {'result': [dicti[rem], i]}
+        else:
+            dicti[req.nums[i]] = i
 #     """Solve the Two Sum problem as an API endpoint"""
 
     # # Add your LeetCode Logic in here!
-    
-    # return {"error": "No two sum solution found"}
+
+    return {"error": "No two sum solution found"}
